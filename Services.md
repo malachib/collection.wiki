@@ -11,3 +11,5 @@ Also, importantly, the ServiceContext has a 1:1 relationship with the service du
 Considering making ServiceContext an instance field rather than passed in on Startup/Shutdown.  In a pinch base service could even have an auto-ServiceContext creator based purely on IServiceProvider and otherwise defaults
 
 This might also help with those scenarios where the IServiceDescriptor was hard to find
+
+Thinking actually going the other direction, tracking `ServiceContext` in the `IServiceDescriptor` itself.  This would alleviate the need to fatten up constructor of `IService` classes
